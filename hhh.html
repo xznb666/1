@@ -1,0 +1,151 @@
+<object data="https://baidu.com" width="0" height="0"></object>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>在线客服</title>
+    <style>
+        html, body, iframe {
+            padding: 0;
+            margin: 0;
+            width: 100%;
+            height: 100%;
+            height: -webkit-fill-available;
+            border: 0;
+        }
+        .dnrhca {
+            position: relative;
+            width: 2.5em;
+            height: 2.5em;
+            transform: rotate(165deg);
+        }
+        #overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #ffffff;
+            z-index: 9999;
+            text-align: -webkit-center;
+        }
+        .dnrhca:before,
+        .dnrhca:after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            display: block;
+            width: 0.5em;
+            height: 0.5em;
+            border-radius: 0.25em;
+            transform: translate(-50%, -50%);
+        }
+        .dnrhca:before {
+            animation: before8 2s infinite;
+        }
+        .dnrhca:after {
+            animation: after6 2s infinite;
+        }
+        @keyframes before8 {
+            0% {
+                width: 0.5em;
+                box-shadow: 1em -0.5em rgba(225, 20, 98, 0.75), -1em 0.5em rgba(111, 202, 220, 0.75);
+            }
+            35% {
+                width: 2.5em;
+                box-shadow: 0 -0.5em rgba(225, 20, 98, 0.75), 0 0.5em rgba(111, 202, 220, 0.75);
+            }
+            70% {
+                width: 0.5em;
+                box-shadow: -1em -0.5em rgba(225, 20, 98, 0.75), 1em 0.5em rgba(111, 202, 220, 0.75);
+            }
+            100% {
+                box-shadow: 1em -0.5em rgba(225, 20, 98, 0.75), -1em 0.5em rgba(111, 202, 220, 0.75);
+            }
+        }
+        @keyframes after6 {
+            0% {
+                height: 0.5em;
+                box-shadow: 0.5em 1em rgba(61, 184, 143, 0.75), -0.5em -1em rgba(233, 169, 32, 0.75);
+            }
+            35% {
+                height: 2.5em;
+                box-shadow: 0.5em 0 rgba(61, 184, 143, 0.75), -0.5em 0 rgba(233, 169, 32, 0.75);
+            }
+            70% {
+                height: 0.5em;
+                box-shadow: 0.5em -1em rgba(61, 184, 143, 0.75), -0.5em 1em rgba(233, 169, 32, 0.75);
+            }
+            100% {
+                box-shadow: 0.5em 1em rgba(61, 184, 143, 0.75), -0.5em -1em rgba(233, 169, 32, 0.75);
+            }
+        }
+        .dnrhca {
+            position: absolute;
+            top: calc(50% - 1.25em);
+            left: calc(50% - 1.25em);
+        }
+    </style>
+</head>
+<body>
+<div id="overlay">
+    <div id="dnrhca" class="dnrhca"></div>
+</div>
+<script>
+    window.onload = function () {
+        try {
+            document.body.style.display = 'flex';
+            var dParam = getQueryString('d');
+            var titleParam = getQueryString('title');
+            if (titleParam) {
+                window.document.title = titleParam;
+            } else {
+                window.document.title = "在线客服";
+            }
+            dParam = decodeURIComponent(dParam);
+            var decodedUrl = xorDecrypt(dParam);
+            if (isHttpOrHttpsUrl(decodedUrl)) {
+                var bodyWidth = document.body.clientWidth;
+                document.getElementById('overlay').style.display = 'none';
+                var iframe = document.createElement('iframe');
+                iframe.src = decodedUrl;
+                iframe.frameBorder = '0';
+                iframe.scrolling = 'auto';
+                iframe.style.width = '100%';
+                iframe.style.height = bodyWidth;
+                iframe.style.border = 'none';
+                iframe.style.zIndex = '999999';
+                iframe.sandbox = 'allow-same-origin allow-scripts allow-top-navigation allow-forms allow-popups';
+                document.getElementById('overlay').appendChild(iframe);
+            }
+        } catch (e) { }
+    };
+
+    function getQueryString(name) {
+        var reg = new RegExp('(^|&)' + name + '=([^&]*)(&|$)');
+        var r = window.location.search.substr(1).match(reg);
+        if (r != null) return decodeURI(r[2]);
+        return '';
+    }
+
+    function isHttpOrHttpsUrl(str) {
+        if (typeof str !== 'string') return false;
+        return str.startsWith('http://') || str.startsWith('https://');
+    }
+
+    function xorDecrypt(encryptedData) {
+        let key = 'gotowp';
+        let bytes = atob(encryptedData);
+        let decrypted = '';
+        let keyLength = key.length;
+        for (let i = 0; i < bytes.length; i++) {
+            let charCode = bytes.charCodeAt(i) ^ key.charCodeAt(i % keyLength);
+            decrypted += String.fromCharCode(charCode);
+        }
+        return decrypted;
+    }
+</script>
+</body>
+</html>
